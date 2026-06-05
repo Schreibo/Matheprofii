@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MatheStar">
+<title>🌟 MatheStar – Klasse 3</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="particles"></div>
+<div id="app">
+<header>
+  <div class="hd-l">
+    <span class="hd-star">⭐</span>
+    <div><h1>MatheStar</h1><p id="hd-uname">Klasse 3 · Bayern</p></div>
+  </div>
+  <div class="hd-r">
+    <div class="badge">🪙<span id="hd-coins">0</span></div>
+    <div class="badge">🔥<span id="hd-streak">0</span></div>
+    <button class="hd-home" id="hd-home">🏠 Menü</button>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<div id="screen-login" class="screen active">
+  <div class="login-card">
+    <div class="lg-em">🧑‍🎓</div>
+    <h2>Hallo! Wer bist du?</h2>
+    <p>Wähle deinen Namen oder lege einen neuen an.</p>
+    <div class="user-list" id="user-list"></div>
+    <div class="nu-row">
+      <input class="nu-inp" id="nu-inp" placeholder="Neuer Name…" maxlength="20">
+      <button class="nu-btn" id="nu-btn">+ Los!</button>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="screen-menu" class="screen">
+  <div class="mh">
+    <div class="mh-em">🧮</div>
+    <h2>Bereit, <span id="menu-name">Matheheld</span>?</h2>
+    <p>Wähle ein Thema und klapp es auf!</p>
+  </div>
+  <div class="sec">📚 Lernbereiche – Thema wählen und aufklappen</div>
+  <div id="cat-list" style="width:100%;max-width:490px;display:flex;flex-direction:column;gap:0"></div>
+  <div class="sec" style="margin-top:6px">🎯 Startschwierigkeit</div>
+  <div class="diff-wrap">
+    <div class="diff-labels"><span>1 – Sehr leicht</span><span>8 – Mittel</span><span>15 – Profi 🔥</span></div>
+    <input type="range" class="diff-slider" id="diff-slider" min="1" max="15" value="5">
+    <div class="diff-val" id="diff-val">Stufe 5 – Leicht+</div>
+  </div>
+  <button class="start-btn" id="start-btn" disabled>🚀 Aufgaben starten!</button>
+  <div class="divider"></div>
+  <button class="menu-row-btn gold" id="shop-btn">
+    <span class="mrb-icon">🎮</span>
+    <span class="mrb-text"><b>Spieleladen</b><span>Kaufe Mini-Spiele mit Münzen!</span></span>
+    <span class="mrb-right gold" id="shop-coins-prev">🪙 0</span>
+  </button>
+  <button class="menu-row-btn" id="stats-btn">
+    <span class="mrb-icon">📊</span>
+    <span class="mrb-text"><b>Statistiken & Rangliste</b><span>Fortschritt und Top-Spieler</span></span>
+    <span class="mrb-right">→</span>
+  </button>
+</div>
+
+<!-- GAME -->
+<div id="screen-game" class="screen">
+  <div class="g-info">
+    <span>Aufgabe <span id="q-num">1</span>/<span id="q-tot">10</span></span>
+    <span>✅ <span id="q-cor">0</span> richtig</span>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="diff-live-row">
+    <span class="dl-lbl">Stufe:</span>
+    <input type="range" class="dl-slider" id="dl-slider" min="1" max="15" value="5">
+    <span class="dl-val" id="dl-val">5</span>
+  </div>
+  <div class="q-card" id="q-card">
+    <div class="q-chip" id="q-chip">Laden…</div>
+    <div class="q-visual" id="q-visual" style="display:none"></div>
+    <div class="q-text" id="q-text">…</div>
+    <div class="q-hint" id="q-hint"></div>
+  </div>
+  <div class="ans-area" id="ans-area"></div>
+  <div class="diff-btns" id="diff-btns" style="display:none">
+    <button class="d-btn easier" id="btn-easier">😊 Leichter</button>
+    <button class="d-btn harder" id="btn-harder">🔥 Schwerer</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="screen-result" class="screen">
+  <div class="res-card">
+    <div class="res-em" id="re-em">🎉</div>
+    <div class="res-stars" id="re-stars">⭐⭐⭐</div>
+    <div class="res-title" id="re-title">Super!</div>
+    <div class="res-sub" id="re-sub">Klasse!</div>
+    <div class="res-stats">
+      <div class="stat-box"><div class="sv" id="rs-c">0</div><div class="sl">Richtig</div></div>
+      <div class="stat-box"><div class="sv" id="rs-t">0</div><div class="sl">Gesamt</div></div>
+      <div class="stat-box"><div class="sv" id="rs-s">0</div><div class="sl">Streak 🔥</div></div>
+      <div class="stat-box"><div class="sv" id="rs-co">0</div><div class="sl">Münzen 🪙</div></div>
+    </div>
+    <div class="res-btns">
+      <button class="btn-again" id="btn-again">🔄 Nochmal</button>
+      <button class="btn-gold" id="btn-shop-res">🎮 Spieleladen</button>
+      <button class="btn-sec" id="btn-menu-res">🏠 Startseite</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div id="screen-shop" class="screen">
+  <div class="shop-hd"><h2>🎮 Spieleladen</h2><div class="coin-disp">🪙 <span id="shop-coins-disp">0</span></div></div>
+  <div class="shop-grid" id="shop-grid"></div>
+  <div class="rl-card" id="shop-rl"></div>
+  <button class="back-btn" id="shop-back">← Zurück</button>
+</div>
+
+<!-- MINIGAME -->
+<div id="screen-minigame" class="screen">
+  <div id="mg-wrap">
+    <canvas id="mg-canvas"></canvas>
+    <div class="mg-hud">
+      <div class="mg-hud-box" id="mg-score-hud">Score: 0</div>
+      <div class="mg-hud-box" id="mg-lives-hud">❤️❤️❤️</div>
+    </div>
+    <div class="mg-ov" id="mg-ov">
+      <h2 id="mg-title">Mini-Spiel</h2>
+      <p id="mg-desc">Viel Spaß!</p>
+      <div class="mg-score-disp" id="mg-best" style="display:none">🏆 Rekord: 0</div>
+      <button class="mg-play-btn" id="mg-play-btn">▶ Spielen</button>
+      <button class="mg-back-btn" id="mg-back-btn">← Zurück</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div id="screen-stats" class="screen">
+  <div style="font-size:1rem;font-weight:800;width:100%;max-width:510px" id="stats-ttl">📊 Statistiken</div>
+  <div class="chart-card"><h3>Richtig-Quote pro Thema</h3><div class="bar-chart" id="bar-chart"></div></div>
+  <div class="chart-card"><h3>Gesamtübersicht</h3>
+    <div class="donut-wrap">
+      <canvas id="donut-canvas" width="100" height="100"></canvas>
+      <div class="donut-leg" id="donut-leg"></div>
+    </div>
+  </div>
+  <div class="rl-card" id="stats-rl"></div>
+  <button class="back-btn" id="stats-back">← Zurück</button>
+</div>
+
+<!-- FEEDBACK -->
+<div class="fb-ov" id="fb-ov">
+  <div class="fb-box">
+    <div class="fb-ic" id="fb-ic">🎉</div>
+    <div class="fb-title" id="fb-title">Richtig!</div>
+    <div class="fb-msg" id="fb-msg">Weiter so!</div>
+    <div class="fb-ca" id="fb-ca"></div>
+    <div class="coins-badge" id="fb-coins" style="display:none">+1 🪙</div>
+    <div class="fb-diff-row">
+      <span class="fb-diff-lbl">Stufe:</span>
+      <input type="range" class="fb-diff-sl" id="fb-diff-sl" min="1" max="15" value="5">
+      <span class="fb-diff-num" id="fb-diff-num">5</span>
+    </div>
+    <button class="next-btn" id="fb-next">Weiter →</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="watermark">Schaffer Schreibo</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
